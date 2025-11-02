@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register as Recruiter - Recruitment Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-briefcase fa-3x text-success mb-3"></i>
+                        <h2 class="fw-bold">Register as Recruiter</h2>
+                        <p class="text-muted">Post jobs and find the best talent</p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        
+                        <div class="alert alert-success">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Info:</strong> As a recruiter, you can post job listings, manage applications, and find qualified candidates.
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I accept the <a href="{% url 'core:terms' %}" target="_blank">terms of service</a>
+                                and <a href="{% url 'core:privacy' %}" target="_blank">privacy policy</a>
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Register as Recruiter
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <hr>
+                        <p class="mb-2">
+                            Already have an account? 
+                            <a href="{% url 'accounts:login' %}" class="text-decoration-none fw-bold">
+                                Login
+                            </a>
+                        </p>
+                        <p class="mb-0">
+                            Looking for a job? 
+                            <a href="{% url 'accounts:register_candidate' %}" class="text-decoration-none fw-bold">
+                                Register as Candidate
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.card {
+    border-radius: 15px;
+}
+.btn-lg {
+    padding: 12px 30px;
+    border-radius: 8px;
+}
+</style>
+{% endblock %}
+
