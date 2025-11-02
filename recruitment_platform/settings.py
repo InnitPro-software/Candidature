@@ -5,7 +5,7 @@ Django settings for recruitment_platform project.
 from pathlib import Path
 from decouple import config, Csv
 import os
-# import dj_database_url  # Not needed for SQLite
+import dj_database_url
 import sys
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -103,21 +103,23 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'recruitment_platform.wsgi.application'
 
-# Database - Configuration optimisée pour Render.com
+# Database - Configuration for Render.com
+# Uses PostgreSQL on Render (via DATABASE_URL) or SQLite locally
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=config('DATABASE_URL', default=f'sqlite:///{BASE_DIR / "db.sqlite3"}'),
+        conn_max_age=600,
+        ssl_require=not DEBUG
+    )
 }
 
-# Configuration optimisée pour PostgreSQL sur Render (commented out - using SQLite)
-# if DATABASES['default']['ENGINE'] == 'django.db.backends.postgresql':
-#     DATABASES['default']['OPTIONS'] = {
-#         'sslmode': 'require',
-#         'connect_timeout': 10,
-#     }
-#     DATABASES['default']['CONN_MAX_AGE'] = 300  # 5 minutes
+# Configuration optimisée pour PostgreSQL sur Render
+if DATABASES['default']['ENGINE'] == 'django.db.backends.postgresql':
+    DATABASES['default']['OPTIONS'] = {
+        'sslmode': 'require',
+        'connect_timeout': 10,
+    }
+    DATABASES['default']['CONN_MAX_AGE'] = 300  # 5 minutes
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
