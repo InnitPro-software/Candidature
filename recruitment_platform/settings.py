@@ -17,8 +17,8 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-change-this-in-produc
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-# For Render deployment: include "*" and "onrender.com" domains
-ALLOWED_HOSTS_DEFAULT = 'localhost,127.0.0.1,*.onrender.com,onrender.com,*'
+# For Render/Replit deployment: include "*" and all deployment domains
+ALLOWED_HOSTS_DEFAULT = '*'
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default=ALLOWED_HOSTS_DEFAULT, cast=Csv())
 
 # =============================================================================
@@ -237,6 +237,14 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 20
 }
 
+# CSRF Trusted Origins - For Replit and Render deployments
+CSRF_TRUSTED_ORIGINS = [
+    'https://c7580651-38b2-4383-982c-d39e3788c7d9-00-mlw2ep6vpwvy.picard.replit.dev',
+    'https://*.onrender.com',
+    'https://*.replit.dev',
+    'https://*.replit.app',
+]
+
 # Security Settings (Production)
 if not DEBUG:
     SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=True, cast=bool)
@@ -248,7 +256,6 @@ if not DEBUG:
     X_FRAME_OPTIONS = 'DENY'
     CSRF_COOKIE_SECURE = True
     SESSION_COOKIE_SECURE = True
-    CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com']
 
 # CORS Settings
 CORS_ALLOWED_ORIGINS = [
