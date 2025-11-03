@@ -15,7 +15,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-change-this-in-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default=False, cast=bool)
+# Set to True for Replit/development, False for production
+DEBUG = config('DEBUG', default=True, cast=bool)
 
 # For Render/Replit deployment: include "*" and all deployment domains
 ALLOWED_HOSTS_DEFAULT = '*'
